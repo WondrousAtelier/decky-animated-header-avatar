@@ -73,6 +73,11 @@ replace a frame for accounts that have none equipped.
 
 ## Tested and further validation
 
+[Compatibility monitoring](https://github.com/WondrousAtelier/decky-animated-header-avatar/blob/main/compatibility/README.md) checks stable Steam and
+Decky releases every six hours and tests both pinned and latest Decky libraries.
+It opens a review issue for upstream changes or failed checks; live Steam Deck
+validation is still required before shipping a compatibility update.
+
 The lifecycle suite includes 200 header replacements and 500 settings cycles.
 Live testing includes Home/Library navigation and 100 repeated controller
 load/unload cycles with Chrome heap inspection. See REVIEW.md for the results.

@@ -1,0 +1,11 @@
+{
+  "note": "Observed/reviewed baseline. Advance only after recording live testing in VALIDATION.md. Passing CI alone is not Steam UI compatibility certification.",
+  "reviewedAt": "2026-12-02",
+  "sources": {
+    "Decky Loader": { "version": "v3.3.1" },
+    "Steam stable (steamrt64)": { "version": "1794536281", "uiSha256": "c4ef0ef15369de9076657e67af5b218d95d71402ed3f92a1b3d096fb06a7b69b" },
+    "@decky/api": { "version": "1.1.3" },
+    "@decky/ui": { "version": "4.11.0" },
+    "@decky/rollup": { "version": "1.0.2" }
+  }
+}
