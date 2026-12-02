@@ -1,6 +1,6 @@
 {
   "name": "decky-animated-header-avatar",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Animate the equipped Steam avatar frame in the native Game Mode header.",
   "type": "module",
   "private": true,
@@ -11,7 +11,9 @@
     "url": "git+https://github.com/WondrousAtelier/decky-animated-header-avatar.git"
   },
   "homepage": "https://github.com/WondrousAtelier/decky-animated-header-avatar#readme",
-  "bugs": { "url": "https://github.com/WondrousAtelier/decky-animated-header-avatar/issues" },
+  "bugs": {
+    "url": "https://github.com/WondrousAtelier/decky-animated-header-avatar/issues"
+  },
   "packageManager": "pnpm@11.25.0",
   "scripts": {
     "build": "rollup -c",
@@ -30,6 +32,7 @@
     "@types/react": "19.1.1",
     "@types/react-dom": "19.1.1",
     "@types/webpack": "5.28.5",
+    "jsdom": "26.1.0",
     "jszip": "3.10.1",
     "react": "19.1.1",
     "rollup": "4.53.3",

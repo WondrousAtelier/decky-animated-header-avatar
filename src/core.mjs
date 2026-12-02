@@ -31,6 +31,7 @@ export class ImageOverrides {
   records = new Map();
   failed = new WeakMap();
   constructor(onError = () => {}) { this.onError = onError; }
+  resetFailures() { this.failed = new WeakMap(); }
   apply(image, url) {
     if (this.failed.get(image) === url) return false;
     let record = this.records.get(image);
@@ -51,13 +52,13 @@ export class ImageOverrides {
   restore(image) {
     const record = this.records.get(image);
     if (!record) return;
+    this.records.delete(image);
     image.removeEventListener("error", record.onError);
     // Preserve a source another UI update has supplied in the meantime.
     if (image.getAttribute("src") === record.applied) {
       if (record.original === null) image.removeAttribute("src");
       else image.setAttribute("src", record.original);
     }
-    this.records.delete(image);
   }
   restoreExcept(active) { for (const image of this.records.keys()) if (!active.has(image)) this.restore(image); }
   restoreAll() { for (const image of this.records.keys()) this.restore(image); }

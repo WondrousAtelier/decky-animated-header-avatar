@@ -1,38 +1,38 @@
-# Animated Header Avatar v0.1.1 — Experimental
+# Animated Header Avatar v0.1.2
 
-Animate your equipped Steam avatar frame in the native Game Mode top bar.
+Lifecycle cleanup and recovery fixes following a focused memory review.
 
-- Frame animation with an on/off switch.
-- Optional animation of your equipped avatar picture.
-- Hide the separate status strip beside a framed header avatar.
-- Respect reduced motion and pause animation when the Steam window is hidden.
-- Restore the original image and styling when disabled or unloaded.
-- Frontend-only; no plugin backend, root flag or API key.
+## Fixed
 
-## Install on Steam Deck
+- Release detached header images as soon as their header is removed.
+- Roll back all observers and listeners if setup fails before retrying.
+- Pause immediately when Steam is hidden or reduced motion is enabled.
+- Recover from slow UI startup, UI-window replacement and network failures.
+- Prevent stale callbacks from recreating resources after the plugin is unloaded.
+- Watch image changes only inside the current header, avoiding unnecessary scans.
 
-1. Download **animated-header-avatar-v0.1.1.zip** from this release's Assets.
-   Do not extract it. The automatically generated Source code archives are for
-   developers and are not the installable plugin.
-2. Open **Decky Settings → General** and enable **Developer Mode**.
-3. Go to **Developer → Install Plugin from ZIP File** and select the ZIP.
-4. Confirm installation and open **Animated Header Avatar** in Decky.
+## Validation
 
-An equipped avatar frame is required. Avatar-picture animation additionally
-requires an equipped animated avatar.
+26 automated tests pass, including 200 header replacements and 500 settings
+cycles. TypeScript checking, production build and runtime dependency audit pass.
+Live SteamOS 3.9.5 checks include Home/Library navigation and 100 repeated
+controller create/dispose cycles. Chrome heap inspection found zero retained
+controller instances after disposal and releasing the last test reference.
 
-## Validation and limitations
+See REVIEW.md and VALIDATION.md for the evidence and limits. A full Steam restart,
+real account switch, animated-avatar picture and returning from a running game
+were not tested during this review; other Steam builds may need compatibility
+updates. No universal zero-leak or performance claim is made.
 
-Tested live on SteamOS 3.9.5, including frame-image loading, toggling, restoration
-and status-strip visibility. Eleven automated tests, TypeScript checking and the
-production build pass. See VALIDATION.md in the repository for detailed evidence.
+## Install or update
 
-This is the first experimental public release. Steam restart recovery, route
-transitions, account switches, animated avatar pictures and other Steam builds
-need broader testing. Steam UI updates may require compatibility changes.
+1. Download **animated-header-avatar-v0.1.2.zip** from Assets. Keep it compressed;
+   the automatic Source code archives are not the installable plugin.
+2. In Decky Settings, enable Developer Mode if necessary.
+3. Choose Developer → Install Plugin from ZIP File, select the ZIP and confirm.
+4. Open Animated Header Avatar in Decky to adjust its settings.
 
-This plugin is distributed independently and is not in the official Decky store.
-Development and AI-assistance notes are available in the repository. No Steam
-avatar or frame artwork is included in the download.
+The ZIP includes the plugin, documentation and third-party licence notices.
+SHA256SUMS.txt contains the download's verification checksum.
 
-Use the SHA256SUMS.txt asset to verify the plugin ZIP if desired.
+This remains independently distributed and is not in the official Decky store.

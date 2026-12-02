@@ -6,8 +6,9 @@ click behaviour. Avatar-picture animation is optional and disabled by default.
 
 ## Status
 
-Experimental 0.1.1. Built and tested live in SteamOS 3.9.5's installed Steam UI
-on 2 December 2026. See VALIDATION.md for the checks and remaining limits.
+Version 0.1.2. Built and tested live in SteamOS 3.9.5's installed Steam UI
+on 2 December 2026. See [VALIDATION.md](VALIDATION.md) for checks and remaining
+limits, and [REVIEW.md](REVIEW.md) for the lifecycle and memory review.
 
 The inspected Steam header passes `loopDuration: "None"` and
 `bLimitProfileFrameAnimationTime: true` to its avatar renderer. This plugin
@@ -19,10 +20,10 @@ profile, friends list, game saves, or account settings.
 
 ## Install
 
-This is an experimental, independently distributed plugin. It is not listed in
+This is an independently distributed plugin. It is not listed in
 the official Decky Plugin Store.
 
-1. [Download the v0.1.1 plugin ZIP](https://github.com/WondrousAtelier/decky-animated-header-avatar/releases/download/v0.1.1/animated-header-avatar-v0.1.1.zip)
+1. [Download the v0.1.2 plugin ZIP](https://github.com/WondrousAtelier/decky-animated-header-avatar/releases/download/v0.1.2/animated-header-avatar-v0.1.2.zip)
    to your Steam Deck. Keep the ZIP compressed.
 2. In Decky Settings, enable Developer Mode.
 3. Choose Developer → Install Plugin from ZIP File and select the downloaded ZIP.
@@ -60,18 +61,27 @@ equipped image from the existing header's React props, using the legacy
 `header_profile` element and the current dashboard's AvatarButton CSS module,
 instead of fixed webpack module numbers. The plugin resolves the actual Game
 Mode window using Decky's findSP helper, rather than the shared JS context's
-document. A filtered MutationObserver handles new headers and Steam source
-changes, with animation-frame batching and no periodic scan.
+document. A document observer discovers added/removed headers, and a separate
+observer watches only the current header for image changes. Work is batched per
+animation frame; unrelated library changes do not trigger avatar scans. Hidden
+windows pause immediately, even when animation-frame callbacks are suspended.
+Startup/window recovery uses one retry timer while the UI is unavailable; there
+is no periodic avatar scan while attached.
 If discovery fails, the plugin keeps Steam's original rendering and displays
 a waiting message. It does not download alternate artwork or
 replace a frame for accounts that have none equipped.
 
-## Further validation
+## Tested and further validation
 
-- Navigate Home, Library and profile, and return from a game.
+The lifecycle suite includes 200 header replacements and 500 settings cycles.
+Live testing includes Home/Library navigation and 100 repeated controller
+load/unload cycles with Chrome heap inspection. See REVIEW.md for the results.
+
+- Test profile navigation and returning from a running game.
 - Test with an animated avatar picture (this Deck uses a static avatar).
 - Test an actual Steam account switch and a newly equipped frame.
-- Restart Steam after permanent installation and check settings persistence.
+- Test a full Steam restart; controller re-creation reads persisted settings,
+  but a complete Steam/client restart was not performed during the review.
 
 ## Development and licence
 

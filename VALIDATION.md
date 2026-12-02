@@ -2,10 +2,11 @@
 
 ## Automated
 
-- Eleven Node tests pass: Steam-CDN URL resolution, external-source rejection,
+- Twenty-six Node tests pass: Steam-CDN URL resolution, external-source rejection,
   restoration, account/frame source changes, preservation of intervening Steam
   changes, image-error fallback, disconnected-node cleanup, animation gating,
-  settings recovery, header-only status-strip CSS and migration of saved settings.
+  settings recovery, header-only status-strip CSS and migration of saved settings,
+  plus the controller lifecycle cases documented in REVIEW.md.
 - TypeScript checking passes.
 - Rollup production build passes without warnings.
 - Installable ZIP contains plugin.json, package.json, dist/index.js, README.md,
@@ -37,6 +38,22 @@ debugging interface. No Steam restart, game launch, profile edit or save change.
 - Switched it back on: hidden; the animated frame stays fully loaded at 224 px.
 - Only one plugin stylesheet is present. Selectors require a framed header;
   status indicators elsewhere and unframed avatars are not selected.
+
+## Version 0.1.2: lifecycle review
+
+- Real-DOM integration tests cover 200 header replacements, 500 settings cycles,
+  partial-setup rollback, slow startup, hidden windows, reduced motion, network
+  recovery, account/frame changes, body/window replacement and BFCache events.
+- Off-header friends/profile avatars are left unchanged in integration tests.
+- Live Home/Library navigation preserves one active image, one stylesheet, two
+  observers and five binding listeners. A two-second idle sample caused no
+  additional avatar refreshes.
+- After a ten-cycle warm-up, 100 live controller create/dispose cycles returned
+  tracked resources to zero on every disposal. Chrome's Runtime.queryObjects
+  found zero controller instances after the final test reference was released
+  and garbage collection was requested.
+- Runtime dependency audit: no known vulnerabilities reported on 2 December 2026.
+- See REVIEW.md for limitations and the shared Steam-context heap samples.
 
 These are source/loading and animation-format checks, not a visual frame-timing
 measurement or a complete performance benchmark. Restart recovery, route
