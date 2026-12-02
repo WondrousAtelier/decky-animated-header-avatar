@@ -1,6 +1,7 @@
 # DeckyHub listing validation
 
-Checked on 2026-12-02. Prepared only; no upstream pull request or issue submitted.
+Checked on 2026-12-02. Submitted as
+[mazillka/deckyhub-registry#355](https://github.com/mazillka/deckyhub-registry/pull/355).
 
 ## Scope and versions
 

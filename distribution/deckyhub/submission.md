@@ -51,4 +51,6 @@ See validation.md in this preparation directory for the commands and results.
 
 ## Submission status
 
-Prepared for review only. No pull request or issue has been posted upstream.
+Submitted on 2026-12-02 as
+[mazillka/deckyhub-registry#355](https://github.com/mazillka/deckyhub-registry/pull/355),
+targeting `develop`. Awaiting upstream checks and maintainer review.
