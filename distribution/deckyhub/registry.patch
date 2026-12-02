@@ -1,0 +1,32 @@
+diff --git a/README.md b/README.md
+index d00ce39..62cefc8 100644
+--- a/README.md
++++ b/README.md
+@@ -1219,6 +1219,7 @@ python scripts/build_decky_store.py releases.json out/store
+ | Decky Instant Gaming | Utilities | [src893/Decky-instant-gaming](https://github.com/src893/Decky-instant-gaming) |
+ | Deck Alarm | Utilities | [alexanderclin/decky-alarm](https://github.com/alexanderclin/decky-alarm) |
+ | Happ | Utilities | [wyaredaze/decky-happ](https://github.com/wyaredaze/decky-happ) |
++| Animated Header Avatar | Customization | [WondrousAtelier/decky-animated-header-avatar](https://github.com/WondrousAtelier/decky-animated-header-avatar) |
+ 
+ ## Where the plugins come from
+ 
+diff --git a/registry/apps.json b/registry/apps.json
+index f17768b..4af30d9 100644
+--- a/registry/apps.json
++++ b/registry/apps.json
+@@ -9956,6 +9956,15 @@
+       "category": "Utilities",
+       "detect": { "type": "decky-plugin", "names": ["Happ"] },
+       "asset": { "include": [".zip"], "exclude": ["source"] }
++    },
++    {
++      "id": "animated-header-avatar",
++      "name": "Animated Header Avatar",
++      "description": "Animates your equipped Steam avatar frame in Game Mode's top bar, with optional avatar animation and status-strip hiding.",
++      "repo": "WondrousAtelier/decky-animated-header-avatar",
++      "category": "Customization",
++      "detect": { "type": "decky-plugin", "names": ["Animated Header Avatar"] },
++      "asset": { "include": ["animated-header-avatar-v", ".zip"], "exclude": ["source"] }
+     }
+   ]
+ }
